@@ -132,7 +132,7 @@
     position: relative;
     grid-template-rows: repeat(4, minmax(118px, auto));
   }
-  .bracket svg { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: visible; }
+  .bracket > svg { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: visible; }
   .conn { fill: none; stroke: var(--hole); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0 11; }
   .conn.on { stroke: var(--accent); }
 
@@ -240,7 +240,7 @@
 <script>
 (function () {
   var M = {
-    A:  { slots: [{ name: "Ryan Beckman" }, { name: "Molly Domino" }] },
+    A:  { slots: [{ name: "Ryan Bockmon" }, { name: "Molly Domino" }] },
     B:  { slots: [{ name: "Will Hewes" }, { name: "Arabi Balasubramanian" }] },
     Q1: { slots: [{ from: "A", hint: "Winner of Ryan vs. Molly" }, { name: "Colleen Thibeault" }] },
     Q2: { slots: [{ name: "Mike Pollastri" }, { name: "Ally Barker" }] },
