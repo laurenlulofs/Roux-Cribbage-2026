@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Holiday Cribbage Classic</title>
-<meta name="claude:search" content="A holiday-themed single-elimination bracket for a ten-player cribbage tournament at a holiday party. Tap a player’s name to advance them through the opening round, quarterfinals, semifinals and final to crown a champion. Evergreen, cranberry and brass colors with a wooden cribbage-board header and peg-hole connector lines. Printable tournament bracket poster.">
+<meta name="claude:search" content="A holiday-themed single-elimination bracket for a nine-player cribbage tournament at a holiday party. Tap a player’s name to advance them through the opening round, quarterfinals, semifinals and final to crown a champion. Evergreen, cranberry and brass colors with a wooden cribbage-board header and peg-hole connector lines. Printable tournament bracket poster.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -241,18 +241,17 @@
 (function () {
   var M = {
     A:  { slots: [{ name: "Ryan Bockmon" }, { name: "Molly Domino" }] },
-    B:  { slots: [{ name: "Will Hewes" }, { name: "Arabi Balasubramanian" }] },
-    Q1: { slots: [{ from: "A", hint: "Winner of Ryan vs. Molly" }, { name: "Colleen Thibeault" }] },
-    Q2: { slots: [{ name: "Mike Pollastri" }, { name: "Ally Barker" }] },
-    Q3: { slots: [{ from: "B", hint: "Winner of Will vs. Arabi" }, { name: "Margaret Angell" }] },
+    Q1: { slots: [{ from: "A", hint: "Winner of Ryan vs. Molly" }, { name: "Michael Varraveto" }] },
+    Q2: { slots: [{ name: "Mike Pollastri" }, { name: "Will Hewes" }] },
+    Q3: { slots: [{ name: "Arabi Balasubramanian" }, { name: "Margaret Angell" }] },
     Q4: { slots: [{ name: "Lauren Sparacino" }, { name: "Dolores Charest’s husband" }] },
     S1: { slots: [{ from: "Q1", hint: "Awaiting winner" }, { from: "Q2", hint: "Awaiting winner" }] },
     S2: { slots: [{ from: "Q3", hint: "Awaiting winner" }, { from: "Q4", hint: "Awaiting winner" }] },
     F:  { slots: [{ from: "S1", hint: "Awaiting winner" }, { from: "S2", hint: "Awaiting winner" }] }
   };
-  var ORDER = ["A", "B", "Q1", "Q2", "Q3", "Q4", "S1", "S2", "F"];
+  var ORDER = ["A", "Q1", "Q2", "Q3", "Q4", "S1", "S2", "F"];
   var PLACE = {
-    A: [1, "1"], B: [1, "3"],
+    A: [1, "1"],
     Q1: [2, "1"], Q2: [2, "2"], Q3: [2, "3"], Q4: [2, "4"],
     S1: [3, "1 / span 2"], S2: [3, "3 / span 2"],
     F: [4, "1 / span 4"]
@@ -262,7 +261,7 @@
     M[id].slots.forEach(function (s, i) { if (s.from) FEEDS[s.from] = { to: id, slot: i }; });
   });
 
-  var KEY = "cribbage-bracket-v1";
+  var KEY = "cribbage-bracket-v2";
   var W = {};
   try { var saved = localStorage.getItem(KEY); if (saved) W = JSON.parse(saved) || {}; } catch (e) { W = {}; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(W)); } catch (e) {} }
